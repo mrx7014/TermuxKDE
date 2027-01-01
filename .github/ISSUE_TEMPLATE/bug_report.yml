@@ -1,0 +1,63 @@
+name: Bug report
+description: Report an installation or launch problem in TermuxKDE
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please attach logs so we can help quickly.
+        **Do not include personal tokens or passwords.**
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste `~/.local/state/termuxkde/install.log` or `start.log` (last 100 lines).
+      render: shell
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment (`termux-info` output)
+      description: Run `termux-info` inside Termux and paste the output here.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: x11-version
+    attributes:
+      label: Termux:X11 Android app version
+      placeholder: "e.g. 1.03.06"
+
+  - type: dropdown
+    id: termux-source
+    attributes:
+      label: Termux source
+      options:
+        - F-Droid
+        - GitHub releases
+        - Play Store (unsupported)
+        - Other
+    validations:
+      required: true

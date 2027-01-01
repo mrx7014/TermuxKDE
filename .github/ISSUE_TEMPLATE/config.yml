@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Termux:X11 issues
+    url: https://github.com/termux/termux-x11/issues
+    about: X server / Android app crashes belong in the official Termux:X11 repository.
+  - name: Termux packages
+    url: https://github.com/termux/termux-packages/issues
+    about: Missing or broken KDE/Qt packages belong in termux-packages.

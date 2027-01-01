@@ -1,0 +1,58 @@
+name: Lint & Integrity
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y shellcheck
+
+      - name: ShellCheck
+        run: shellcheck -S warning install_termuxkde.sh
+
+      - name: Bash syntax check
+        run: bash -n install_termuxkde.sh
+
+      - name: CLI smoke tests
+        run: |
+          bash install_termuxkde.sh --help
+          bash install_termuxkde.sh --version
+
+      - name: Guard against deleted/ghost functions
+        run: |
+          if grep -q 'check_terminal_size' install_termuxkde.sh; then
+            echo "::error::Ghost call to removed check_terminal_size detected" >&2
+            exit 1
+          fi
+
+      - name: Verify heredoc delimiters
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          text = open("install_termuxkde.sh", encoding="utf-8").read()
+          lines = text.splitlines()
+          delims = []
+          for line in lines:
+              m = re.search(r"(?<!<)<<-?\s*['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?", line)
+              if m and "<<<" not in line and not line.lstrip().startswith("#"):
+                  delims.append(m.group(1))
+          for d in delims:
+              if d not in lines:
+                  print(f"Missing heredoc terminator: {d}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"OK: {len(delims)} heredoc delimiters balanced")
+          PY
+
+      - name: Guard docs against unsafe install one-liner
+        run: |
+          if grep -Eq 'curl[^|]*\|\s*(sudo\s+)?bash' README.md; then
+            echo "::error::README contains curl | bash" >&2
+            exit 1
+          fi

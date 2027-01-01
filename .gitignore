@@ -1,0 +1,14 @@
+# Logs and local state
+*.log
+tkde-*.tmp
+.termuxkde-backup-*/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python / test caches
+__pycache__/
+*.pyc
